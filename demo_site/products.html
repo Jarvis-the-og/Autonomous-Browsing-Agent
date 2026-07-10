@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Store - NorthBridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">NorthBridge</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Knowledge Base</a>
+      <a href="products.html">Store</a>
+      <a href="booking.html">Book Appointment</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Laptops</h1>
+    <p>Task for the agent: find the <strong>cheapest laptop with a rating of 4.5 or higher</strong> and add it to the cart.</p>
+    <table class="products" id="product-table">
+      <thead>
+        <tr><th>Model</th><th>Price</th><th>Rating</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr id="row-1"><td>NorthBridge Air 13</td><td>$1299</td><td>4.2</td>
+          <td><button class="add-btn" data-name="NorthBridge Air 13" data-price="1299" aria-label="Add to cart: NorthBridge Air 13, price $1299, rating 4.2" onclick="addToCart(this)">Add to cart</button></td></tr>
+        <tr id="row-2"><td>NorthBridge Pro 14</td><td>$1799</td><td>4.7</td>
+          <td><button class="add-btn" data-name="NorthBridge Pro 14" data-price="1799" aria-label="Add to cart: NorthBridge Pro 14, price $1799, rating 4.7" onclick="addToCart(this)">Add to cart</button></td></tr>
+        <tr id="row-3"><td>NorthBridge Slim 12</td><td>$999</td><td>4.6</td>
+          <td><button class="add-btn" data-name="NorthBridge Slim 12" data-price="999" aria-label="Add to cart: NorthBridge Slim 12, price $999, rating 4.6" onclick="addToCart(this)">Add to cart</button></td></tr>
+        <tr id="row-4"><td>NorthBridge Studio 16</td><td>$2199</td><td>4.9</td>
+          <td><button class="add-btn" data-name="NorthBridge Studio 16" data-price="2199" aria-label="Add to cart: NorthBridge Studio 16, price $2199, rating 4.9" onclick="addToCart(this)">Add to cart</button></td></tr>
+        <tr id="row-5"><td>NorthBridge Budget 11</td><td>$649</td><td>3.8</td>
+          <td><button class="add-btn" data-name="NorthBridge Budget 11" data-price="649" aria-label="Add to cart: NorthBridge Budget 11, price $649, rating 3.8" onclick="addToCart(this)">Add to cart</button></td></tr>
+      </tbody>
+    </table>
+    <div class="cart-status" id="cart-status"></div>
+  </main>
+
+  <script>
+    function addToCart(btn) {
+      const name = btn.getAttribute('data-name');
+      const price = btn.getAttribute('data-price');
+      const status = document.getElementById('cart-status');
+      status.style.display = 'block';
+      status.id = 'cart-status';
+      status.innerText = `Added "${name}" ($${price}) to cart.`;
+      status.setAttribute('data-cart-item', name);
+    }
+  </script>
+</body>
+</html>

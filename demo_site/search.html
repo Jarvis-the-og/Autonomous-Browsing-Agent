@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Knowledge Base Search - NorthBridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">NorthBridge</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Knowledge Base</a>
+      <a href="products.html">Store</a>
+      <a href="booking.html">Book Appointment</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Knowledge Base</h1>
+    <div class="searchbar">
+      <input type="text" id="search-input" placeholder="Search articles (e.g. buffer overflow, RSA, DNS)">
+      <button id="search-btn" onclick="runSearch()">Search</button>
+    </div>
+    <div id="results"></div>
+  </main>
+
+  <script>
+    const ARTICLES = [
+      {id:1, title:"Understanding Buffer Overflows", tags:"buffer overflow ret2win exploit binary",
+       body:"A buffer overflow occurs when a program writes more data to a buffer than it can hold, overwriting adjacent memory including saved return addresses. On x86-64 this often requires stack alignment before a ret2win call."},
+      {id:2, title:"RSA and Fermat's Factorization", tags:"rsa cryptography fermat factorization",
+       body:"Fermat's factorization method quickly factors an RSA modulus n=p*q when p and q are close in value, by searching for a difference of squares near sqrt(n)."},
+      {id:3, title:"DNS Exfiltration Techniques", tags:"dns exfiltration pcap network forensics",
+       body:"DNS exfiltration hides stolen data inside subdomain labels of outbound DNS queries, which can be reconstructed by inspecting PCAP captures for unusual query patterns."},
+      {id:4, title:"AES-ECB Byte-at-a-Time Oracle Attacks", tags:"aes ecb oracle cryptography",
+       body:"Because ECB mode encrypts identical plaintext blocks identically, an attacker can recover secret bytes appended before encryption by brute-forcing one byte at a time against a padding oracle."},
+      {id:5, title:"Steganography with Polyglot Files", tags:"steganography polyglot steghide forensics",
+       body:"Polyglot files are valid in two formats simultaneously, letting a PNG also parse as a ZIP archive, which is a common trick for hiding CTF flags from casual inspection."},
+      {id:6, title:"Reversing PE Binaries with XOR Serial Checks", tags:"reverse engineering pe binary xor serial",
+       body:"Many crackme-style PE binaries validate a serial key by XOR-ing input bytes against a fixed key and comparing against a stored checksum, which can be reversed statically."}
+    ];
+
+    function runSearch() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const container = document.getElementById('results');
+      container.innerHTML = '';
+      const matches = q === '' ? [] : ARTICLES.filter(a =>
+        a.title.toLowerCase().includes(q) || a.tags.includes(q) || a.body.toLowerCase().includes(q));
+      if (matches.length === 0 && q !== '') {
+        container.innerHTML = '<p>No articles found.</p>';
+        return;
+      }
+      matches.forEach(a => {
+        const div = document.createElement('div');
+        div.className = 'result-item';
+        div.id = 'result-' + a.id;
+        div.innerHTML = `<h3>${a.title}</h3><p>${a.body}</p>`;
+        container.appendChild(div);
+      });
+    }
+
+    document.getElementById('search-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') runSearch();
+    });
+  </script>
+</body>
+</html>

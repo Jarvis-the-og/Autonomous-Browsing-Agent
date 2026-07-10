@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Appointment - NorthBridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">NorthBridge</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Knowledge Base</a>
+      <a href="products.html">Store</a>
+      <a href="booking.html">Book Appointment</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Book an Appointment</h1>
+    <form class="booking-form" id="booking-form" onsubmit="return submitForm(event)">
+      <label for="full-name">Full name</label>
+      <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+      <label for="service">Service</label>
+      <select id="service" name="service" required>
+        <option value="">Select a service</option>
+        <option value="consultation">General Consultation</option>
+        <option value="security-audit">Security Audit</option>
+        <option value="pentest-review">Pentest Review</option>
+      </select>
+
+      <label for="appt-date">Preferred date</label>
+      <input type="date" id="appt-date" name="appt-date" aria-label="Preferred date" required>
+
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" name="notes" rows="3"></textarea>
+
+      <button type="submit" class="btn" id="submit-btn">Confirm Booking</button>
+    </form>
+
+    <div class="confirmation-box hidden" id="confirmation-box">
+      <h2>Booking Confirmed</h2>
+      <p id="confirmation-text"></p>
+    </div>
+  </main>
+
+  <script>
+    function submitForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('full-name').value;
+      const email = document.getElementById('email').value;
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('appt-date').value;
+
+      document.getElementById('booking-form').classList.add('hidden');
+      const box = document.getElementById('confirmation-box');
+      box.classList.remove('hidden');
+      document.getElementById('confirmation-text').innerText =
+        `Thanks ${name}, your "${service}" appointment is booked for ${date}. A confirmation has been sent to ${email}.`;
+      return false;
+    }
+  </script>
+</body>
+</html>
